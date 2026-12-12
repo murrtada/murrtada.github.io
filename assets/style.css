@@ -318,3 +318,5 @@ footer a:hover{color:var(--green)}
 .train-card h4{font-family:var(--display);font-size:1.02rem;font-weight:600;color:var(--gold-bright);margin-bottom:14px}
 .train-note{margin-top:18px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 @media (max-width:700px){.train-grid{grid-template-columns:1fr}}
+
+.kl-title{font-family:var(--display);font-size:1.12rem;font-weight:600;line-height:1.3;color:var(--bone);margin-bottom:10px}

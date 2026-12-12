@@ -132,14 +132,14 @@
     <p>A selection of my research and bug reports. Targets, endpoints and report IDs are withheld; the vulnerability class, severity and impact are shown.</p>
   </div>
 
-  <div class="sevbar reveal" aria-label="Severity distribution: 1 critical, 4 high, 9 medium">
-    <div class="seg crit" style="flex:1"></div><div class="seg high" style="flex:4"></div><div class="seg med" style="flex:9"></div>
+  <div class="sevbar reveal" aria-label="Severity distribution: 1 critical, 2 high, 6 medium">
+    <div class="seg crit" style="flex:1"></div><div class="seg high" style="flex:2"></div><div class="seg med" style="flex:6"></div>
   </div>
   <div class="filters reveal" role="group" aria-label="Filter findings by severity">
-    <button class="chip on" data-f="all">All <b>14</b></button>
+    <button class="chip on" data-f="all">All <b>9</b></button>
     <button class="chip" data-f="crit">Critical <b>1</b></button>
-    <button class="chip" data-f="high">High <b>4</b></button>
-    <button class="chip" data-f="med">Medium <b>9</b></button>
+    <button class="chip" data-f="high">High <b>2</b></button>
+    <button class="chip" data-f="med">Medium <b>6</b></button>
   </div>
 
   <div class="ledger" id="ledger">
@@ -150,22 +150,9 @@
         <span class="kl-cvss">CVSS 9.6</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">bypass --header custom --endpoints multi</div>
-        <p class="kl-desc">A custom request header was trusted without checking that the user was allowed to use it. Changing its value was enough to bypass authorization on several endpoints at once, not just one.</p>
+        <h3 class="kl-title">Improper Access Control: Header-Based Authorization Bypass Across Multiple Endpoints</h3>
+        <p class="kl-desc">A custom request header could be manipulated to bypass authorization checks on several endpoints at once.</p>
         <div class="kl-result"><span class="kl-tag">IMPACT</span> authorization bypass across multiple endpoints</div>
-      </div>
-    </article>
-
-    <article class="f kl" data-s="high">
-      <div class="kl-head">
-        <span class="sev high">HIGH</span>
-        <span class="kl-target">target: <span class="redact">████████ · Enterprise phone system</span></span>
-        <span class="kl-cvss">CVSS 8.5</span>
-      </div>
-      <div class="kl-body">
-        <div class="kl-cmd">extract --api --auth user --creds plaintext</div>
-        <p class="kl-desc">A single authenticated request to an API endpoint on an enterprise phone system returned account credentials in plaintext, including those of owner-level accounts.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> plaintext exposure of owner-level credentials</div>
       </div>
     </article>
 
@@ -176,8 +163,8 @@
         <span class="kl-cvss">CVSS 8.1</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">redirect --return-url --steal token</div>
-        <p class="kl-desc">The return URL parameter on the authentication service accepted attacker-controlled destinations. Combined with the access token it retrieved, the redirect became a full account takeover.</p>
+        <h3 class="kl-title">Open Redirect Leading to One-Click Account Takeover</h3>
+        <p class="kl-desc">An open redirect in the authentication flow exposed the user’s access token, allowing an account to be taken over with a single click on a crafted link.</p>
         <div class="kl-result"><span class="kl-tag">IMPACT</span> account takeover via access token theft</div>
       </div>
     </article>
@@ -189,22 +176,9 @@
         <span class="kl-cvss">CVSS 8.1</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">bypass --header --endpoint config-extract</div>
-        <p class="kl-desc">A request header on a configuration extraction endpoint was trusted without an authorization check. Changing it exposed resources the user was never meant to reach.</p>
+        <h3 class="kl-title">Improper Access Control Exposing Unauthorized Resources</h3>
+        <p class="kl-desc">A request header on a configuration extraction endpoint was trusted without an authorization check, giving access to resources the user was not meant to reach.</p>
         <div class="kl-result"><span class="kl-tag">IMPACT</span> access to unauthorized resources</div>
-      </div>
-    </article>
-
-    <article class="f kl" data-s="high">
-      <div class="kl-head">
-        <span class="sev high">HIGH</span>
-        <span class="kl-target">target: <span class="redact">████████ · Multi-tenant SaaS</span></span>
-        <span class="kl-cvss">CVSS 7.1</span>
-      </div>
-      <div class="kl-body">
-        <div class="kl-cmd">modify --header --target accounts</div>
-        <p class="kl-desc">Changing a custom header on a template endpoint let a user act on accounts that were not theirs, with no authorization check in the way.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> unauthorized account manipulation</div>
       </div>
     </article>
 
@@ -215,8 +189,8 @@
         <span class="kl-cvss">CVSS 6.5</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">race --graphql --mutation concurrent</div>
-        <p class="kl-desc">Firing concurrent requests at a GraphQL mutation exposed a race condition in how the operation was handled.</p>
+        <h3 class="kl-title">Race Condition on a GraphQL Mutation</h3>
+        <p class="kl-desc">Concurrent requests to a GraphQL mutation exposed a flaw in how the operation was processed.</p>
         <div class="kl-result"><span class="kl-tag">IMPACT</span> concurrency flaw on mutation operations</div>
       </div>
     </article>
@@ -228,9 +202,9 @@
         <span class="kl-cvss">CVSS 6.5</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">idor --get --param detail-id</div>
-        <p class="kl-desc">A detail identifier passed as a GET parameter was not tied to the requesting user. Swapping it returned records that belonged to someone else.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> sensitive data exposure</div>
+        <h3 class="kl-title">Improper Access Control Disclosing Configuration Data</h3>
+        <p class="kl-desc">A custom property header on a configuration endpoint was accepted without authorization, disclosing configuration data to unauthorized users.</p>
+        <div class="kl-result"><span class="kl-tag">IMPACT</span> unauthorized disclosure of configuration data</div>
       </div>
     </article>
 
@@ -241,35 +215,22 @@
         <span class="kl-cvss">CVSS 6.5</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">bypass --header property --endpoint config</div>
-        <p class="kl-desc">A custom property header on a configuration endpoint was accepted without verifying the user’s right to it, breaking access control around configuration data.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> improper access control on configuration data</div>
+        <h3 class="kl-title">Insecure Direct Object Reference Enabling Unauthorized Account Modification</h3>
+        <p class="kl-desc">A user identifier in PUT and GET requests was not tied to the requester, so other users’ accounts could be read (GET) and modified (PUT).</p>
+        <div class="kl-result"><span class="kl-tag">IMPACT</span> unauthorized account manipulation</div>
       </div>
     </article>
 
     <article class="f kl" data-s="med">
       <div class="kl-head">
         <span class="sev med">MEDIUM</span>
-        <span class="kl-target">target: <span class="redact">████████ · Media platform</span></span>
+        <span class="kl-target">target: <span class="redact">████████ · E-commerce platform</span></span>
         <span class="kl-cvss">CVSS 5.3</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">access --video --after-private</div>
-        <p class="kl-desc">After a video’s privacy status was changed to private, the item could still be reached. The change was not enforced on the content itself.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> private content remained accessible</div>
-      </div>
-    </article>
-
-    <article class="f kl" data-s="med">
-      <div class="kl-head">
-        <span class="sev med">MEDIUM</span>
-        <span class="kl-target">target: <span class="redact">████████ · Multi-tenant SaaS</span></span>
-        <span class="kl-cvss">CVSS 4.5</span>
-      </div>
-      <div class="kl-body">
-        <div class="kl-cmd">idor --post --param username</div>
-        <p class="kl-desc">A username sent in a POST request decided which account to act on, and ownership was never verified, so accounts other than the user’s own could be manipulated.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> unauthorized account manipulation</div>
+        <h3 class="kl-title">Business Logic Error Allowing Discount Misuse and Payment Manipulation</h3>
+        <p class="kl-desc">A discount meant for expensive items could be applied to cheap items in the add-to-cart flow, manipulating the amount to be paid.</p>
+        <div class="kl-result"><span class="kl-tag">IMPACT</span> payment manipulation through a misapplied discount</div>
       </div>
     </article>
 
@@ -280,8 +241,8 @@
         <span class="kl-cvss">CVSS 4.3</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">xss --dom --swagger-ui --param config-url</div>
-        <p class="kl-desc">A GET parameter on the Swagger UI documentation page was handled client-side without sanitization, so attacker-controlled input ran as script in the visitor’s browser.</p>
+        <h3 class="kl-title">DOM-Based XSS via Swagger UI Config URL</h3>
+        <p class="kl-desc">A config URL parameter on the Swagger UI page was handled client-side without sanitization, running attacker-controlled script in the victim’s browser.</p>
         <div class="kl-result"><span class="kl-tag">IMPACT</span> script execution in the victim’s browser</div>
       </div>
     </article>
@@ -289,39 +250,13 @@
     <article class="f kl" data-s="med">
       <div class="kl-head">
         <span class="sev med">MEDIUM</span>
-        <span class="kl-target">target: <span class="redact">████████ · Media platform</span></span>
-        <span class="kl-cvss">CVSS 4.3</span>
-      </div>
-      <div class="kl-body">
-        <div class="kl-cmd">idor --post --media-copy --source</div>
-        <p class="kl-desc">A source identifier in a media-copy request was not validated against the requesting user, so it could point at media they were not allowed to access.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> access to unauthorized resources</div>
-      </div>
-    </article>
-
-    <article class="f kl" data-s="med">
-      <div class="kl-head">
-        <span class="sev med">MEDIUM</span>
         <span class="kl-target">target: <span class="redact">████████ · Multi-tenant SaaS</span></span>
         <span class="kl-cvss">CVSS 4.3</span>
       </div>
       <div class="kl-body">
-        <div class="kl-cmd">bypass --post --endpoint record</div>
-        <p class="kl-desc">POST requests to a record endpoint were accepted without the access control that should have applied.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> unauthorized requests accepted</div>
-      </div>
-    </article>
-
-    <article class="f kl" data-s="med">
-      <div class="kl-head">
-        <span class="sev med">MEDIUM</span>
-        <span class="kl-target">target: <span class="redact">████████ · Multi-tenant SaaS</span></span>
-        <span class="kl-cvss">CVSS 4.3</span>
-      </div>
-      <div class="kl-body">
-        <div class="kl-cmd">bypass --header --endpoint file-service</div>
-        <p class="kl-desc">A custom header on a file service endpoint was enough to reach files the user was not authorized to access.</p>
-        <div class="kl-result"><span class="kl-tag">IMPACT</span> access to unauthorized resources</div>
+        <h3 class="kl-title">Insecure Direct Object Reference Exposing a Private Item via an Item-Copy Request</h3>
+        <p class="kl-desc">A POST parameter identifying the copy source was not validated against the requester, so a private item belonging to another user could be reached through the copy request.</p>
+        <div class="kl-result"><span class="kl-tag">IMPACT</span> access to a private item belonging to another user</div>
       </div>
     </article>
 
